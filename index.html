@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BibirMekar777 - Premium Slot Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050a18;
+            --bg-card: #0a192f;
+            --accent: #64ffda;
+            --gold: #ffcf40;
+            --reel-width: 85px;
+            --reel-height: 120px;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: radial-gradient(circle at center, #112240 0%, #050a18 100%);
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            background: rgba(10, 25, 47, 0.95);
+            border-bottom: 2px solid var(--accent);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent);
+            letter-spacing: 4px;
+        }
+
+        .game-container {
+            margin-top: 30px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid #1d3557;
+            margin-bottom: 20px;
+        }
+
+        .stat-value { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: var(--accent); }
+
+        .slot-machine {
+            background: linear-gradient(180deg, #112240 0%, #0a192f 100%);
+            padding: 30px;
+            border-radius: 35px;
+            border: 3px solid #1d3557;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .reels-wrapper {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            background: #020c1b;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .reel-window {
+            width: var(--reel-width);
+            height: var(--reel-height);
+            background: #0d1b2a;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .reel-strip { position: absolute; width: 100%; transition: transform 3s cubic-bezier(0.1, 0, 0.1, 1); }
+        .slot-number { height: var(--reel-height); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; font-family: 'Orbitron'; color: var(--gold); }
+
+        .btn-spin {
+            background: linear-gradient(90deg, #64ffda, #4cc9ac);
+            color: var(--bg-deep);
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-family: 'Orbitron';
+            font-weight: 800;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+        }
+
+        .btn-depo-main {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 30px;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* MODAL DEPOSIT */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            width: 90%;
+            max-width: 350px;
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--accent);
+            position: relative;
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 15px;
+            color: #8892b0;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .depo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .btn-opt {
+            background: #1d3557; color: var(--accent); border: 1px solid #233554;
+            padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold;
+        }
+        .btn-opt:hover { background: var(--accent); color: var(--bg-deep); }
+
+        .manual-input {
+            width: 100%; background: #020c1b; border: 1px solid #233554;
+            color: var(--gold); padding: 12px; border-radius: 8px; box-sizing: border-box;
+            text-align: center; font-size: 1rem; margin-bottom: 10px;
+        }
+
+        .btn-confirm {
+            width: 100%; background: #ff9f1c; color: white; border: none;
+            padding: 15px; border-radius: 10px; font-weight: bold; cursor: pointer;
+        }
+
+        #msg { height: 30px; margin-bottom: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header><div class="logo">👄BibirMekar777👄</div></header>
+
+    <div class="game-container">
+        <div class="stat-box">
+            <span style="font-size: 0.7rem; color: #8892b0;">SALDO AKTIF</span>
+            <div id="balance" class="stat-value">0</div>
+        </div>
+
+        <div class="slot-machine">
+            <div id="msg">Selamat Datang Lee!</div>
+            <div class="reels-wrapper">
+                <div class="reel-window"><div class="reel-strip" id="s1"></div></div>
+                <div class="reel-window"><div class="reel-strip" id="s2"></div></div>
+                <div class="reel-window"><div class="reel-strip" id="s3"></div></div>
+            </div>
+
+            <div style="display:flex; justify-content: space-between; margin-bottom: 20px; align-items: center;">
+                <div style="font-size: 0.8rem; color: #8892b0;">TARUHAN: <span id="bet-val" style="color:white; font-weight: bold;">2,000</span></div>
+                <div style="display:flex; gap:10px;">
+                    <button onclick="adjustBet(-2000)" style="cursor:pointer; padding:5px 10px;">-</button>
+                    <button onclick="adjustBet(2000)" style="cursor:pointer; padding:5px 10px;">+</button>
+                </div>
+            </div>
+
+            <button class="btn-spin" id="spinBtn" onclick="spin()">SPIN</button>
+        </div>
+
+        <button class="btn-depo-main" onclick="toggleModal(true)">ISI DEPOSIT</button>
+    </div>
+
+    <div class="modal-overlay" id="depoModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal(false)">&times;</span>
+            <h3 style="margin-top:0; text-align:center; color:var(--accent); font-family: 'Orbitron';">Deposit</h3>
+            <p style="font-size: 0.7rem; color: #8892b0; text-align:center;">Minimal & Kelipatan 5.000</p>
+            
+            <div class="depo-grid">
+                <button class="btn-opt" onclick="quickDepo(5000)">5.000</button>
+                <button class="btn-opt" onclick="quickDepo(10000)">10.000</button>
+                <button class="btn-opt" onclick="quickDepo(25000)">25.000</button>
+                <button class="btn-opt" onclick="quickDepo(50000)">50.000</button>
+            </div>
+
+            <input type="number" id="manualAmt" class="manual-input" placeholder="Input Nominal Lain...">
+            <button class="btn-confirm" onclick="manualDepo()">KONFIRMASI DEPOSIT</button>
+        </div>
+    </div>
+
+    <script>
+        let saldo = 0;
+        let bet = 2000;
+        const numHeight = 120;
+        const strips = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3')];
+
+        function initStrips() {
+            strips.forEach(strip => {
+                let html = "";
+                for(let i=0; i<40; i++) {
+                    html += `<div class="slot-number">${Math.floor(Math.random() * 9) + 1}</div>`;
+                }
+                strip.innerHTML = html;
+            });
+        }
+
+        function updateUI() {
+            document.getElementById('balance').innerText = saldo.toLocaleString();
+            document.getElementById('bet-val').innerText = bet.toLocaleString();
+        }
+
+        function toggleModal(show) {
+            document.getElementById('depoModal').style.display = show ? 'flex' : 'none';
+        }
+
+        function quickDepo(amt) {
+            saldo += amt;
+            updateUI();
+            toggleModal(false);
+            document.getElementById('msg').innerHTML = `<span style="color:var(--accent)">+${amt.toLocaleString()} Masuk!</span>`;
+        }
+
+        function manualDepo() {
+            const val = parseInt(document.getElementById('manualAmt').value);
+            if (isNaN(val) || val < 5000 || val % 5000 !== 0) {
+                alert("Nominal tidak valid! Harus kelipatan 5.000");
+            } else {
+                saldo += val;
+                updateUI();
+                document.getElementById('manualAmt').value = "";
+                toggleModal(false);
+                document.getElementById('msg').innerHTML = `<span style="color:var(--accent)">+${val.toLocaleString()} Masuk!</span>`;
+            }
+        }
+
+        function adjustBet(v) { if(bet + v >= 2000) { bet += v; updateUI(); } }
+
+        function spin() {
+            if (saldo < bet) {
+                document.getElementById('msg').innerHTML = "<span style='color:#ff5e5e'>Saldo Kurang!</span>";
+                return;
+            }
+
+            // Simpan nilai bet saat ini untuk kalkulasi kemenangan
+            const currentBet = bet;
+            saldo -= currentBet;
+            updateUI();
+            document.getElementById('spinBtn').disabled = true;
+            document.getElementById('msg').innerHTML = "Putarkan dulu le";
+
+            const isWin = Math.random() <= 0.4;
+            const winNumber = Math.floor(Math.random() * 9) + 1;
+
+            strips.forEach((strip, index) => {
+                let finalNum = isWin ? winNumber : Math.floor(Math.random() * 9) + 1;
+                if (!isWin && index === 2 && finalNum === winNumber) finalNum = (finalNum % 9) + 1;
+
+                strip.children[39].innerText = finalNum;
+                setTimeout(() => {
+                    strip.style.transition = "none";
+                    strip.style.transform = "translateY(0)";
+                    strip.offsetHeight; 
+                    strip.style.transition = `transform ${2.5 + index * 0.5}s cubic-bezier(0.1, 0, 0.1, 1)`;
+                    strip.style.transform = `translateY(-${39 * numHeight}px)`;
+                }, index * 150);
+            });
+
+            setTimeout(() => {
+                if (isWin) {
+                    // LOGIKA BARU: Kemenangan adalah 2x lipat taruhan
+                    const winPrize = currentBet * 2;
+                    saldo += winPrize;
+                    document.getElementById('msg').innerHTML = `<span style="color:var(--gold)">GACOR! +${winPrize.toLocaleString()}</span>`;
+                } else {
+                    document.getElementById('msg').innerHTML = "<span>Rungkad deh</span>";
+                }
+                updateUI();
+                document.getElementById('spinBtn').disabled = false;
+            }, 4000);
+        }
+
+        initStrips();
+        updateUI();
+    </script>
+</body>
+</html>
